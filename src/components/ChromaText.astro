@@ -32,7 +32,10 @@ if (wordSegments.length > 0) words.push({ segments: wordSegments, gap: "" });
   {
     words.map((word) => (
       <Fragment>
-        <span class="chroma-word" aria-hidden="true">
+        {/* translate="no" keeps machine translators (e.g. Chrome auto-translate) from
+            translating each sub-word fragment independently, which produces garbled
+            output. The sr-only label above carries the full translatable text. */}
+        <span class="chroma-word" aria-hidden="true" translate="no">
           {word.segments.map((text) => <span class="chroma-unit">{text}</span>)}
         </span>
         {word.gap}
