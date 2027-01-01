@@ -1,4 +1,28 @@
-# Direção de arte - C2 The Edit
+# Direção de arte
+
+## R4, The Full Stop (vigente)
+
+> **Estado:** em implementação no branch de redesign desde 1 jan. 2027, a partir do
+> protótipo `docs/prototypes/r4-full-stop/`. Substitui o C2 The Edit, mantido abaixo
+> como histórico. Permanecem do C2: grafite, laranja térmico, Smile e raio zero.
+
+- **Ideia:** o ponto final. O Smile é o ponto final de `baltz`; cada título só termina
+  quando seu ponto redondo pousa; no fim, o ponto de `Still here.` cresce e vira a página.
+- **Cargo:** `AI Native Technology Leader` em destaque; `10+ years in JavaScript, Node,
+  React, Next.js` como apoio; Thoughtworks com link.
+- **Tipografia:** uma família, Archivo variável. O eixo de largura (62 a 125) é o motion:
+  as letras abrem para empurrar o Smile e fecham na saída.
+- **Cor:** um acento. Preto sobre laranja apenas no encerramento.
+- **Forma:** raio zero. Círculos só para o ponto final. O player do Spotify mantém o raio dele.
+- **Seções:** hero, statement com retrato e créditos, `Latest notes.`, Caipora em um único
+  card, `My lofi EP.` com o player nativo, `Still here.` com os perfis, rodapé.
+- **Removido:** `Systems with a point of view.`, marquee, trilha do cursor, curvatura no
+  scroll e filme de textura sobre a página.
+- **Smile:** protagonista na abertura e no encerramento; nunca sobre conteúdo de leitura.
+
+---
+
+# Histórico: C2 The Edit
 
 > **Estado:** aprovada no gate P3 em 15 jul. 2026, incluindo frames responsivos,
 > copy inicial e tokens. Produção permanece intocada.

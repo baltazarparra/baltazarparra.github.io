@@ -1,0 +1,16 @@
+---
+import Dot from "./Dot.astro";
+
+interface Props {
+  id: string;
+  text: string;
+  class?: string;
+  motion: "rise" | "ignite" | "widen";
+}
+
+const { id, text, motion, class: className = "title" } = Astro.props;
+const words = text.split(" ");
+const last = words.pop();
+---
+
+<h2 id={id} class={className} data-title={motion}>{words.map((word) => <Fragment><span class="w"><span>{word}</span></span>{" "}</Fragment>)}<span class="nb"><span class="w"><span>{last}</span></span><Dot /></span></h2>

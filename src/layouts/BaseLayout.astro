@@ -30,11 +30,11 @@ const structuredData = {
       alternateName: site.shortName,
       url: site.canonicalUrl,
       image: portraitUrl.href,
-      jobTitle: "Lead Engineer",
+      jobTitle: site.jobTitle,
       worksFor: {
         "@type": "Organization",
-        name: "Thoughtworks",
-        url: "https://www.thoughtworks.com/",
+        name: site.hero.employer,
+        url: site.hero.employerUrl,
       },
       sameAs: site.profiles.map((profile) => profile.url),
     },
@@ -58,7 +58,7 @@ const structuredData = {
     <link rel="icon" href="/icons/nirvana-smile.svg" type="image/svg+xml" />
     <link
       rel="preload"
-      href="/fonts/InstrumentSans.woff2"
+      href="/fonts/Archivo.woff2"
       as="font"
       type="font/woff2"
       crossorigin="anonymous"
@@ -71,25 +71,30 @@ const structuredData = {
     <meta property="og:image" content={socialImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Baltz portfolio preview" />
+    <meta property="og:image:alt" content="The word baltz pushing an orange smile, with the title AI Native Technology Leader" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl} />
-    <meta name="twitter:image:alt" content="Baltz portfolio preview" />
+    <meta name="twitter:image:alt" content="The word baltz pushing an orange smile, with the title AI Native Technology Leader" />
     <script
       is:inline
       type="application/ld+json"
       set:html={JSON.stringify(structuredData)}
     />
     <title>{title}</title>
+    <script is:inline>
+      // Motion styles apply only while the page script is alive: without it, the page reads as plain HTML.
+      document.documentElement.classList.add("js");
+      setTimeout(() => {
+        const root = document.documentElement;
+        if (root.dataset.motion) return;
+        root.classList.remove("js");
+        for (const frame of document.querySelectorAll("iframe[data-src]")) frame.src = frame.dataset.src;
+      }, 8000);
+    </script>
   </head>
   <body>
     <slot />
-    <div class="viewport-film" data-viewport-film aria-hidden="true">
-      <span class="viewport-film__layer viewport-film__layer--weave" data-film-layer="weave"></span>
-      <span class="viewport-film__layer viewport-film__layer--fiber" data-film-layer="fiber"></span>
-      <span class="viewport-film__layer viewport-film__layer--grain" data-film-layer="grain"></span>
-    </div>
   </body>
 </html>

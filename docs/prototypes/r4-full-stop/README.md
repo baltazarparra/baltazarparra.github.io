@@ -1,5 +1,8 @@
 # R4: The Full Stop
 
+> Implementado no site Astro em 1 jan. 2027. Este diretório fica como registro do protótipo;
+> a fonte de verdade é `src/`.
+
 Protótipo navegável da nova direção de arte. Isolado: nada em `src/` ou `public/` foi alterado.
 
 ## Ideia-mãe

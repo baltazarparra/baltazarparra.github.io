@@ -6,6 +6,7 @@ export const tokens = {
     "surfaceRaised": "#1D2024",
     "text": "#F2F0EA",
     "textMuted": "#AAA9A4",
+    "textUnlit": "#686A71",
     "line": "#34363B",
     "accent": "#E65B2F",
     "accentStrong": "#FF7448",
@@ -13,45 +14,35 @@ export const tokens = {
   },
   "type": {
     "family": {
-      "display": "Instrument Sans, Arial, sans-serif",
-      "body": "Instrument Sans, Arial, sans-serif"
+      "display": "Archivo, \"Helvetica Neue\", Arial, sans-serif",
+      "body": "Archivo, \"Helvetica Neue\", Arial, sans-serif"
     },
-    "weight": {
-      "regular": 400,
-      "medium": 500,
-      "semibold": 600,
-      "bold": 700
+    "width": {
+      "folded": 62,
+      "text": 100,
+      "open": 125
     },
     "size": {
-      "hero": "clamp(4rem, 10vw, 9rem)",
-      "display": "clamp(3rem, 7vw, 7rem)",
-      "heading": "clamp(2rem, 4vw, 4.5rem)",
-      "lead": "clamp(1.5rem, 2.5vw, 2.75rem)",
-      "body": "clamp(1rem, 1.2vw, 1.25rem)"
+      "statement": "clamp(2.9rem, 10.6vw, 13rem)",
+      "title": "clamp(3rem, 9.6vw, 11.5rem)",
+      "body": "1.0625rem"
     },
     "lineHeight": {
-      "display": 0.9,
-      "heading": 0.98,
-      "body": 1.45
+      "display": 0.92,
+      "body": 1.5
     },
     "tracking": {
-      "display": "-0.045em",
-      "body": "-0.015em"
+      "display": "-0.05em"
     }
   },
   "space": {
-    "unit": "0.5rem",
-    "sectionDesktop": "10rem",
-    "sectionTablet": "6rem",
-    "sectionMobile": "4rem",
-    "gutterDesktop": "clamp(2rem, 4vw, 5rem)",
-    "gutterMobile": "1.25rem"
+    "gutter": "max(clamp(1rem, 2.3vw, 2.75rem), env(safe-area-inset-left, 0px))",
+    "section": "clamp(7rem, 15vw, 15rem)",
+    "column": "1.5rem"
   },
   "layout": {
-    "maxWidth": "100rem",
     "gridColumns": 12,
-    "breakpointMobile": "48rem",
-    "breakpointWide": "90rem"
+    "breakpointStacked": "767px"
   },
   "shape": {
     "radius": "0px",
@@ -60,37 +51,17 @@ export const tokens = {
   },
   "motion": {
     "duration": {
-      "fast": "160ms",
-      "medium": "520ms",
-      "slow": "900ms",
-      "headerEnter": "560ms",
-      "heroEnter": "720ms",
-      "heroObject": "920ms",
-      "settle": "780ms",
-      "mediaCut": "950ms",
-      "thermalCut": "650ms"
+      "fast": "200ms",
+      "medium": "500ms",
+      "slow": "1100ms"
     },
     "easing": {
-      "cut": "cubic-bezier(0.16, 1, 0.3, 1)",
-      "entranceGsap": "power3.out",
-      "maskGsap": "power4.inOut",
-      "linear": "linear"
-    },
-    "stagger": {
-      "copy": "70ms",
-      "list": "60ms"
-    },
-    "scrub": {
-      "thermal": "350ms",
-      "project": "450ms",
-      "media": "500ms"
-    },
-    "touch": "no pin; settle and cut only",
-    "lowCapacity": "opacity and short translate only; static media"
+      "settle": "cubic-bezier(0.16, 1, 0.3, 1)"
+    }
   },
   "layer": {
-    "content": 0,
-    "nav": 10,
-    "focus": 20
+    "nav": 40,
+    "grain": 50,
+    "skip": 60
   }
 } as const;

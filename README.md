@@ -1,7 +1,8 @@
 # baltz.dev
 
-Personal portfolio of Baltazar Parra, built as a static Astro site with a
-canvas-driven interactive layer.
+Personal portfolio of Baltazar Parra, AI Native Technology Leader. A static Astro
+site with GSAP for motion and one WebGL context for the 3D Smile, the portrait and
+the sky.
 
 ## Commands
 
@@ -32,7 +33,8 @@ src/
   layouts/        # shared document shell and metadata
   components/     # server-rendered presentation components
   data/           # portfolio content
-  lib/visual/     # unified WebGL and interaction renderer
+  lib/motion/     # opening, scroll scenes, interaction
+  lib/visual/     # one WebGL stage and the surfaces painted on it
   styles/         # global and page-level styling
 public/           # images, 3D assets, fonts, SEO files
 scripts/          # generation and browser/artifact checks

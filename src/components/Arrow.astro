@@ -1,0 +1,11 @@
+---
+import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+
+const svg = renderToStaticMarkup(
+  createElement(ArrowUpRightIcon, { size: "1em", weight: "bold", "aria-hidden": true, focusable: false }),
+);
+---
+
+<Fragment set:html={svg} />
