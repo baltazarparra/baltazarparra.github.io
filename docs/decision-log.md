@@ -481,6 +481,44 @@ forma de revalidação.
 - **Revalidar quando:** a política de acessibilidade do produto mudar. Esta
   decisão não alega conformidade com WCAG 2.3.3 nível AAA.
 
+## D-0030 - R4 The Full Stop substitui o C2 The Edit
+
+- **Data:** 1 jan. 2027
+- **Status:** aceita; substitui a composição de D-0024 e a ordem de seções de D-0028
+- **Contexto:** Baltz pediu um redesign com barra de Awwwards, novo cargo e aprovou o
+  protótipo `docs/prototypes/r4-full-stop/` depois de ajustes próprios (sem a seção de
+  projetos, Caipora em um card, player nativo do Spotify, novo retrato).
+- **Decisão:** levar o R4 à produção: Archivo no lugar de Instrument Sans, o eixo de largura
+  como motion e o ponto final como ideia única da página.
+- **Evidência:** `pnpm verify:browser` em dez perfis e Lighthouse mobile, registrados em
+  `docs/evidence/r4/README.md`.
+- **Alternativa rejeitada:** refinar o C2, que somava efeitos sem uma ideia que os unisse.
+- **Revalidar quando:** houver retrato com 1600 px ou mais, ou mudança de cargo.
+
+## D-0031 - Um contexto WebGL que entrega bitmaps
+
+- **Data:** 1 jan. 2027
+- **Status:** aceita
+- **Contexto:** o protótipo usava três contextos. Copiar de um contexto único para canvases
+  2D custava até 94 ms de thread principal no primeiro quadro, medido sem GPU.
+- **Decisão:** `stage.js` pinta fora da tela e transfere um `ImageBitmap`; compila e aquece os
+  shaders esperando um `fenceSync`. Navegadores sem `OffscreenCanvas` usam a cópia 2D.
+- **Evidência:** bloqueio total no Lighthouse mobile caiu de cerca de 270 ms para 90 ms.
+- **Alternativa rejeitada:** um contexto por superfície.
+- **Revalidar quando:** uma superfície precisar de mais de um quadro por vez.
+
+## D-0032 - O player do Spotify é carregado por proximidade
+
+- **Data:** 1 jan. 2027
+- **Status:** aceita; ajusta D-0028
+- **Contexto:** com a página mais curta, `loading="lazy"` buscava o embed na abertura: cerca
+  de 800 KB e cookies de terceiros antes de qualquer scroll.
+- **Decisão:** definir o `src` quando o player está a uma tela e meia de distância. Sem
+  JavaScript, um link para o álbum ocupa o lugar.
+- **Evidência:** página inicial de 1201 KB para 398 KB; boas práticas de 77 para 100.
+- **Alternativa rejeitada:** um botão "carregar player", que atrasaria ouvir a prévia.
+- **Revalidar quando:** o embed mudar.
+
 ## Template para próximas decisões
 
 ## D-XXXX — Título

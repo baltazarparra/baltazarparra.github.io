@@ -1,0 +1,21 @@
+---
+interface Props {
+  word: string;
+  slot: "hero" | "foot";
+}
+
+const { word, slot } = Astro.props;
+const letters = word.split("");
+const isHero = slot === "hero";
+---
+
+<div class="mark" data-mark={slot} aria-hidden={isHero ? undefined : "true"}>
+  {
+    isHero ? (
+      <h1 id="hero-title" class="word" aria-label={word}>{letters.map((letter) => <span aria-hidden="true">{letter}</span>)}</h1>
+    ) : (
+      <p class="word">{letters.map((letter) => <span>{letter}</span>)}</p>
+    )
+  }
+  <div class="ball" data-ball aria-hidden="true"></div>
+</div>

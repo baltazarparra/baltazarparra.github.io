@@ -3,8 +3,8 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 
 const baseUrl = process.argv[2] ?? "http://127.0.0.1:4100/";
-const outputDirectory = resolve(process.argv[3] ?? "../docs/evidence/p5");
-const chromeExecutable = "/usr/bin/google-chrome";
+const outputDirectory = resolve(process.argv[3] ?? "docs/evidence/r4");
+const chromeExecutable = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
 const duration = 5000;
 const delay = (milliseconds) =>
   new Promise((resolveDelay) => setTimeout(resolveDelay, milliseconds));
@@ -227,28 +227,6 @@ try {
       const loaded = client.waitFor("Page.loadEventFired");
       await client.send("Page.navigate", { url: baseUrl });
       await loaded;
-      if (process.env.RUNTIME_DISABLE_SURFACE_CLIP === "1") {
-        await evaluate(
-          client,
-          `(() => {
-            const style = document.createElement("style");
-            style.textContent = "[data-scroll-surface] { clip-path: none !important; }";
-            document.head.append(style);
-          })()`,
-        );
-      }
-      if (process.env.RUNTIME_HIDE_CANVAS === "1") {
-        await evaluate(
-          client,
-          `document.querySelector("[data-unified-canvas]")?.style.setProperty("display", "none", "important")`,
-        );
-      }
-      if (process.env.RUNTIME_HIDE_FILM === "1") {
-        await evaluate(
-          client,
-          `document.querySelector("[data-viewport-film]")?.style.setProperty("display", "none", "important")`,
-        );
-      }
       await delay(750);
 
       if (process.env.RUNTIME_CPU_PROFILE === "1") {
@@ -338,9 +316,8 @@ try {
             },
             finalScrollY: Math.round(window.scrollY),
             maximumScroll: Math.round(maximumScroll),
-            unifiedCanvas: document.querySelectorAll("[data-unified-canvas]").length,
-            smileProgress: window.__unifiedRendererMetrics?.smileProgress ?? null,
-            smileVisible: window.__unifiedRendererMetrics?.smileVisible ?? null,
+            motion: document.documentElement.dataset.motion ?? null,
+            flat: document.documentElement.classList.contains("flat"),
           };
         })()`,
       );
