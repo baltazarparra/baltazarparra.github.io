@@ -15,6 +15,9 @@ O laranja fica reservado ao ponto, às ações, ao calor do retrato e ao final.
 - "AI Native Technology Leader" em destaque, "10+ years in JavaScript, Node, React, Next.js" como apoio.
 - Thoughtworks continua no hero, com link.
 - Smile mantido, sem cobrir conteúdo.
+- Área "Systems with a point of view" removida por completo, com os três projetos.
+- Caipora em um card único, sem cena de tela cheia.
+- Widget nativo do Spotify mantido, com a mesma URL e altura da produção.
 
 ## Auditoria: site atual e R4
 
@@ -27,22 +30,23 @@ Notas são julgamento interno de direção de arte, não pontuação do Awwwards
 | Cor | 7 | 9 | Laranja racionado até o final, sem blocos concorrentes |
 | Motion | 7 | 9 | Um único vocabulário: largura empurra, ponto cai, ponto rola |
 | 3D e material | 6 | 8,5 | Luz de estúdio e esmalte; antes o Smile se perdia no fundo |
-| Imagem | 5,5 | 8 | Guia real rolando, sprites reais do jogo, retrato que reage ao calor |
+| Imagem | 5,5 | 8 | Retrato que reage ao calor, sprite real do jogo, céu em shader |
 | Usabilidade | 5,5 | 8,5 | Smile deixa de cobrir links; navegação volta ao rolar para cima |
 | Mobile | 6,5 | 8,5 | Composição própria: o Smile se equilibra sobre a palavra |
-| Conteúdo | 6 | 7 | Limite real: depende de trabalho novo, ver abaixo |
+| Conteúdo | 6 | 7 | Limite real: sem a área de projetos, a página não mostra nenhum trabalho com agentes |
 
 ## Mudanças em relação a decisões anteriores
 
 - O header segue fora da abertura, mas uma barra aparece ao rolar para cima (R3 removia por completo).
-- Selected work vem antes de Writing; Clouds vem antes de Elsewhere.
+- Selected work sai da página; Clouds vem antes de Elsewhere.
+- No celular, a navegação fica fixa embaixo, ao alcance do polegar.
 - O retrato passa do teto de 400 px definido no R3.
 - Três contextos WebGL pequenos no protótipo; em produção devem voltar ao renderer único.
-- O player do Spotify vira link no protótipo.
+- O visualizador do claude.ai bloqueia iframes de outros sites: ali o player vira um aviso com link. Servido localmente, o widget carrega.
 
 ## Pendências de conteúdo
 
-- Crypto Transfer e Subtitle Scraping não sustentam o novo cargo.
+- O guia AI-Native Engineering ficou sem link na página. Decidir se volta em outro lugar.
 - Retrato original com pelo menos 1600 px de lado.
 - O Smile lembra o smiley do Nirvana: risco de marca em aberto.
 - `prefers-reduced-motion` não tem ramo próprio, conforme `AGENTS.md`. Vale rever antes de submeter.

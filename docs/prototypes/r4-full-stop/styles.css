@@ -3,7 +3,7 @@
 
 :root{
   --canvas:#0c0d0f; --raised:#15171a; --ink:#f2f0ea; --soft:#aaa9a4; --line:#34363b; --heat:#e65b2f; --heat-hi:#ff7448;
-  --g:clamp(1rem,2.3vw,2.75rem);
+  --g:max(clamp(1rem,2.3vw,2.75rem),env(safe-area-inset-left,0px));
   --w:calc(100vw - 2*var(--g));
   --gap:clamp(7rem,15vw,15rem);
   --out:cubic-bezier(.16,1,.3,1);
@@ -82,26 +82,9 @@ html:not(.js) .foot .ball::before,.flat .foot .ball::before{background:var(--can
 .go{display:inline-flex;align-items:center;gap:.5em;font-weight:560}
 .go svg{transition:transform .5s var(--out)}
 @media(hover:hover) and (pointer:fine){
-  a:hover>.axis,a:hover>*>.axis{font-variation-settings:"wght" 680,"wdth" 112}
   .notes a:hover>.axis{font-variation-settings:"wght" 680,"wdth" 104}
-  a:hover .go svg,a.go:hover svg,.notes a:hover>svg,.play:hover svg{transform:translate(.18em,-.18em)}
+  a:hover .go svg,a.go:hover svg,.notes a:hover>svg,.game:hover .play svg{transform:translate(.18em,-.18em)}
 }
-
-/* work */
-.work{padding-top:var(--gap)}
-.work>.title{padding-inline:var(--g);max-width:9.5em}
-.feature{display:block;margin-top:clamp(3rem,6vw,6rem)}
-.shot{height:min(92svh,64vw);overflow:hidden;background:var(--raised);margin-inline:var(--g)}
-.js .shot{margin-inline:0;transform-origin:50% 0;outline:1px solid var(--line)}
-.shot img{width:100%;height:auto;will-change:transform}
-.feature-cap{display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;align-items:baseline;padding:1.75rem var(--g) 0}
-.feature-cap h3{grid-column:1/8;font-size:clamp(2rem,4.3vw,5.2rem);line-height:1;letter-spacing:-.04em;white-space:nowrap}
-.feature-cap p{grid-column:8/11;color:var(--soft);max-width:22em}
-.feature-cap .go{grid-column:11/13;justify-self:end;white-space:nowrap}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding:clamp(4rem,8vw,8rem) var(--g) 0}
-.pair a{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem}
-.pair h3{font-size:clamp(1.75rem,3.1vw,3.6rem);line-height:1;letter-spacing:-.035em;white-space:nowrap}
-.pair p{color:var(--soft);max-width:26em}
 
 /* writing */
 .writing{padding:var(--gap) var(--g)}
@@ -111,33 +94,28 @@ html:not(.js) .foot .ball::before,.flat .foot .ball::before{background:var(--can
 .notes h3{font-size:clamp(1.75rem,3.7vw,4.6rem);line-height:1.02;letter-spacing:-.04em}
 .notes svg{font-size:clamp(1.75rem,3.2vw,3.6rem);color:var(--heat);transition:transform .5s var(--out)}
 
-/* caipora */
-.forest{position:relative}
-.js .forest{height:420svh}
-.forest-stage{--px:clamp(2.4px,.46svh,5px);--ground:31svh;position:sticky;top:0;height:100svh;overflow:hidden;--h:calc(100% - var(--ground));background:linear-gradient(#0c0d0f 0,#170b08 30%,#4b1a0b var(--h),#090504 var(--h),#0c0d0f 100%)}
-.trees{position:absolute;left:0;bottom:var(--ground);width:100%;height:calc(100svh - var(--ground));image-rendering:pixelated}
-.forest h2{position:absolute;left:var(--g);top:max(4.5rem,8svh);font-size:min(calc(var(--w)/4.42),46svh);line-height:.76;letter-spacing:-.055em;font-variation-settings:"wght" 800,"wdth" 125;white-space:nowrap}
-.walk{position:absolute;inset:0 auto 0 0;will-change:transform}
-.foe{--k:1;position:absolute;left:calc(var(--x)*100vw);bottom:calc(var(--ground) - 1px);width:calc(var(--sw)*var(--k)*var(--px));height:calc(var(--sh)*var(--k)*var(--px));background-size:200% 100%;background-repeat:no-repeat;image-rendering:pixelated}
-.foe.hit{background-position-x:100%}
-.foe span{position:absolute;top:calc(100% + .9rem);left:0;white-space:nowrap;color:var(--heat-hi);font-weight:560}
-.hero-sprite{position:absolute;left:14vw;bottom:calc(var(--ground) - 6*var(--px));width:calc(96*var(--px));height:calc(96*var(--px));background:url(assets/caipora_idle_strip.png) 0 0/700% 100%;image-rendering:pixelated}
-.hud{position:absolute;inset:auto var(--g) var(--g);display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;align-items:end}
-.hud-lead{grid-column:1/5;font-size:clamp(1.35rem,2.1vw,2.3rem);line-height:1.08;letter-spacing:-.025em;font-variation-settings:"wght" 600,"wdth" 104;text-wrap:balance}
-.hud p+p{grid-column:6/10;color:var(--soft)}
-.play{grid-column:10/13;justify-self:end;display:inline-flex;align-items:center;gap:.6em;min-height:3.75rem;padding:0 1.6rem;background:var(--heat);color:var(--canvas);font-size:1.125rem;font-weight:680;white-space:nowrap;transition:background .2s}
+/* caipora: one card, the sprite stands on the ground line */
+.caipora{padding:0 var(--g) clamp(3rem,6vw,6rem)}
+.game{--floor:80%;--px:clamp(2.6px,.3vw,5px);position:relative;isolation:isolate;overflow:hidden;min-height:clamp(27rem,36vw,42rem);display:grid;align-items:center;padding:clamp(1.5rem,4vw,4.5rem);background:linear-gradient(#120b0a 0,#4b1a0b var(--floor),#090504 var(--floor),#120a08 100%)}
+.trees{position:absolute;z-index:-1;inset:0 auto auto 0;width:100%;height:var(--floor);image-rendering:pixelated}
+.sprite{position:absolute;z-index:-1;right:7%;top:calc(var(--floor) - 90*var(--px));width:calc(96*var(--px));height:calc(96*var(--px));background:url(assets/caipora_idle_strip.png) 0 0/700% 100%;image-rendering:pixelated}
+.game-copy{max-width:min(56%,38rem);display:grid;justify-items:start;gap:1.5rem}
+.game h2{font-size:clamp(3rem,6.4vw,7.5rem);line-height:.84;letter-spacing:-.05em;font-variation-settings:"wght" 800,"wdth" 125}
+.game p{max-width:34em}
+.play{display:inline-flex;align-items:center;gap:.6em;min-height:3.75rem;padding:0 1.6rem;background:var(--heat);color:var(--canvas);font-size:1.125rem;font-weight:680;white-space:nowrap;transition:background .2s}
+.play::after{content:"";position:absolute;inset:0}
 .play:active{transform:translateY(1px)}
-@media(hover:hover){.play:hover{background:var(--heat-hi)}}
+@media(hover:hover){.game:hover .play{background:var(--heat-hi)}}
 
 /* clouds */
 .clouds{position:relative;min-height:130svh;display:flex;align-items:flex-end;overflow:hidden;background:linear-gradient(#0c0d0f,#22262d 55%,#0c0d0f)}
 .clouds canvas{position:absolute;inset:0;width:100%;height:100%}
 .clouds-copy{position:relative;width:100%;padding:var(--g);padding-bottom:clamp(5rem,12svh,9rem);display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;align-items:end}
-.clouds h2{grid-column:1/9;font-size:clamp(4rem,15.5vw,19rem);line-height:.8}
-.record{grid-column:9/13;font-size:1.125rem}
-.record ol{margin:.9rem 0 1.4rem}
-.record li{display:flex;justify-content:space-between;padding:.45rem 0;font-variant-numeric:tabular-nums}
-.record .go{min-height:2.75rem}
+.clouds h2{grid-column:1/8;font-size:clamp(4rem,12.4vw,16rem);line-height:1;margin-bottom:-.14em}
+.player{grid-column:8/13;min-height:352px}
+.player iframe{display:block;color-scheme:light;width:100%;height:352px;border:0;border-radius:12px;background:#121212}
+.player.blocked{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:.5rem;padding:1.5rem;border-radius:12px;background:#121212}
+.player .go{min-height:2.75rem}
 
 /* finale: the full stop ends the page */
 .finale{position:relative}
@@ -163,24 +141,39 @@ html:not(.js) .finale h2{margin-left:var(--g)}
   .role-facts{padding-top:1.2rem;gap:.35rem}
   .role-facts p:first-child{max-width:none}
   .about-row{display:flex;flex-direction:column;align-items:stretch;gap:3.5rem}
-  .portrait{width:82%}
-  .feature-cap{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem}
-  .feature-cap h3{font-size:8.2vw}
-  .shot{height:118vw}
-  .pair{grid-template-columns:1fr;gap:3.25rem}
-  .pair h3{font-size:8.2vw}
+  .about-row{margin-top:3.5rem}
+  .portrait{width:auto;max-width:none;margin-inline:calc(-1*var(--g))}
+  .credits ul{font-size:7.6vw}
+  .title{font-size:13.5vw}
   .notes h3{font-size:8vw;line-height:1.04}
-  .forest-stage{--ground:max(41svh,21rem);--px:clamp(1.6px,.34svh,4px)}
-  .foe{left:calc(var(--x)*190vw)}
-  .hero-sprite{left:2vw}
-  .hud{display:flex;flex-direction:column;align-items:stretch;gap:.9rem}
-  .play{justify-self:stretch;justify-content:space-between}
-  .foe span{top:calc(100% + .5rem)}
-  .clouds-copy{display:block}
-  .clouds h2{margin-bottom:2.5rem;font-size:21vw}
+  .js .finale{height:260svh}
+  .game{--floor:68vw;--px:.64vw;min-height:0;padding:calc(68vw + 1.75rem) 1.25rem 1.25rem}
+  .sprite{right:50%;transform:translateX(50%)}
+  .game-copy{max-width:none;gap:1.1rem}
+  .game h2{font-size:14.4vw}
+  .play{width:100%;justify-content:space-between}
+  .clouds{min-height:100svh}
+  .clouds-copy{display:block;padding-bottom:7rem}
+  .clouds h2{margin-bottom:1.75rem;font-size:21vw}
   .finale h2{font-size:31vw;white-space:normal}
   .finale h2>span{display:block}
   .links{flex-direction:column;font-size:min(19vw,15svh)}
-  .bar nav a:nth-child(4){display:none}
   .foot-line{padding-bottom:5rem}
+  .foot-line a{min-height:2.75rem}
+
+  /* wayfinding moves to the thumb; the full stop alone leads back to the top */
+  .bar{inset:auto 0 0;height:calc(3.5rem + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);border-top:1px solid var(--line);transform:translateY(101%)}
+  .bar-mark{font-size:0;width:2.75rem;flex:none;align-items:center!important}
+  .bar-mark .dot{width:1.1rem;height:1.1rem;margin:0}
+  .bar nav{flex:1;justify-content:space-between;gap:.25rem;font-size:clamp(.8125rem,3.7vw,1rem)}
+  .bar nav a{min-height:3.5rem}
+  .bar nav a[aria-current]{color:var(--ink)}
+}
+
+/* touch: the scroll position does what the cursor does on desktop */
+@media(hover:none){
+  a{-webkit-tap-highlight-color:transparent}
+  .notes a:active h3,.player .go:active,.bar nav a:active{color:var(--heat-hi)}
+  .play:active{background:var(--heat-hi)}
+  .links a:active{font-variation-settings:"wght" 860,"wdth" 100}
 }

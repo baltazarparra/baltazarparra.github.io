@@ -116,26 +116,13 @@ $$("[data-rise]").forEach((el) => {
   dropDot($(".dot", el), { trigger: el, start: "top 66%" });
 });
 
-/* ---------- portrait, work ---------- */
+/* ---------- portrait ---------- */
 heatPortrait($("[data-heat]")).then((sweep) => sweep && ScrollTrigger.create({ trigger: ".portrait", start: "top 80%", end: "bottom 20%", onUpdate: ({ progress }) => sweep(progress) })).catch(() => {});
 
-const shot = $("[data-shot]"), page = $("img", shot);
-gsap.fromTo(shot, { scale: .7 }, { scale: 1, ease: "none", scrollTrigger: { trigger: shot, start: "top 100%", end: "top 8%", scrub: true } });
-gsap.fromTo(page, { y: 0 }, { y: () => -Math.min(page.offsetHeight - shot.offsetHeight, shot.offsetHeight * 1.5), ease: "none", scrollTrigger: { trigger: ".feature", start: "top 15%", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
-
-/* ---------- Caipora: scroll walks the forest ---------- */
-const woods = forest($("[data-trees]")), walk = $("[data-walk]"), foes = $$(".foe"), sprite = $("[data-sprite]");
+/* ---------- Caipora: the trees drift as the card passes ---------- */
+const woods = forest($("[data-trees]")), sprite = $("[data-sprite]");
 let step = 0;
-const pan = (p) => {
-  const last = foes.at(-1), distance = last.offsetLeft + last.offsetWidth - innerWidth * .97;
-  const x = -Math.max(0, distance) * p;
-  walk.style.transform = `translate3d(${x}px,0,0)`; woods.draw(p);
-  const me = sprite.offsetLeft + sprite.offsetWidth;
-  foes.forEach((f) => { const gap = f.offsetLeft + x - me; f.classList.toggle("hit", gap < innerWidth * .1 && gap > -f.offsetWidth - innerWidth * .2); });
-};
-woods.draw(0);
-ScrollTrigger.create({ trigger: "[data-forest]", start: "top top", end: "bottom bottom", onUpdate: ({ progress }) => pan(progress), onRefresh: ({ progress }) => { woods.build(); pan(progress); } });
-gsap.from("#caipora-title", { yPercent: 60, ease: "none", scrollTrigger: { trigger: "[data-forest]", start: "top bottom", end: "top top", scrub: true } });
+ScrollTrigger.create({ trigger: "[data-game]", start: "top bottom", end: "bottom top", onUpdate: ({ progress }) => woods.draw(progress), onRefresh: ({ progress }) => { woods.build(); woods.draw(progress); } });
 let beat = 0;
 const idle = () => { beat = setTimeout(idle, step === 5 ? 90 : 200); sprite.style.backgroundPositionX = `${step / 6 * 100}%`; step = step < 4 ? step + 1 : step === 4 ? (Math.random() < .25 ? 5 : 0) : step === 5 ? 6 : 0; };
 new IntersectionObserver(([e]) => { clearTimeout(beat); if (e.isIntersecting) idle(); }).observe(sprite);
@@ -162,7 +149,17 @@ flood.addEventListener("focusin", () => { if (finale.progress < .85) scrollTo({ 
 
 /* ---------- wayfinding ---------- */
 const bar = $("[data-bar]");
-ScrollTrigger.create({ start: 0, end: "max", onUpdate: (self) => { const past = self.scroll() > innerHeight * .9; bar.classList.toggle("on", past && self.direction < 0 && !(finale.progress > .4)); } });
+ScrollTrigger.create({ start: 0, end: "max", onUpdate: (self) => {
+  // on phones the bar stays at the thumb; elsewhere it returns when you scroll back up
+  const past = self.scroll() > innerHeight * .9, free = upright.matches || self.direction < 0;
+  bar.classList.toggle("on", past && free && !(finale.progress > .4));
+} });
+const tabs = $$("nav a", bar);
+const sections = new IntersectionObserver((entries) => entries.forEach((e) => {
+  const tab = tabs.find((a) => a.hash === `#${e.target.id}`);
+  if (e.isIntersecting) tab.setAttribute("aria-current", "true"); else tab.removeAttribute("aria-current");
+}), { rootMargin: "-50% 0px -49% 0px" });
+tabs.forEach((a) => sections.observe($(a.hash)));
 
 let width = innerWidth;
 addEventListener("resize", () => { if (width === innerWidth) return; width = innerWidth; marks.forEach((m) => m.measure()); smile?.resize(); wake(); });

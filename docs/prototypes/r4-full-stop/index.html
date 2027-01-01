@@ -3,14 +3,23 @@
 <head>
 <meta charset="utf-8">
 <title>baltz.dev R4 prototype</title>
-<meta name="claude:search" content="Navigable prototype of a dark, editorial one-page portfolio for an AI Native Technology Leader. A wide wordmark pushes a 3D orange smile that acts as its full stop; scroll moves through work, writing, a pixel-art game scene, a cloudscape and an orange finale. Also known as: portfolio redesign, art direction prototype.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:search" content="Navigable prototype of a dark, editorial one-page portfolio for an AI Native Technology Leader. A wide wordmark pushes a 3D orange smile that acts as its full stop; scroll moves through collaborations, writing, a pixel-art game card, a cloudscape with a Spotify player and an orange finale. Also known as: portfolio redesign, art direction prototype.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0c0d0f">
 <meta name="description" content="Baltazar Parra, AI Native Technology Leader at Thoughtworks. 10+ years in JavaScript, Node, React and Next.js.">
 <link rel="preload" href="assets/Archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add("js")</script>
+<script>
+document.documentElement.classList.add("js");
+/* Prototype only: some previews block frames from other sites. Say so instead of showing an empty box. */
+document.addEventListener("securitypolicyviolation", (e) => {
+  const player = /^(frame|child|default)-src/.test(e.effectiveDirective) && document.querySelector("[data-player]");
+  if (!player) return;
+  player.classList.add("blocked");
+  player.innerHTML = '<p>This preview blocks the Spotify player. It loads on the site itself.</p><a class="go" href="https://open.spotify.com/album/6BFeIsMZ4zcuGbs5cugxLM" target="_blank" rel="noreferrer">Listen on Spotify <svg aria-hidden="true"><use href="#arrow"/></svg></a>';
+});
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -20,7 +29,6 @@
 <header class="bar" data-bar>
   <a class="bar-mark" href="#hero" aria-label="baltz, back to top">baltz<i class="dot" aria-hidden="true"></i></a>
   <nav aria-label="Sections">
-    <a href="#projects">Work</a>
     <a href="#writing">Writing</a>
     <a href="#caipora">Caipora</a>
     <a href="#clouds">Clouds</a>
@@ -59,30 +67,6 @@
     </div>
   </section>
 
-  <section class="work" id="projects" aria-labelledby="projects-title">
-    <h2 id="projects-title" class="title" data-rise>Systems with a point of <span class="nb">view<i class="dot" aria-hidden="true"></i></span></h2>
-    <a class="feature" href="https://baltazarparra.github.io/ai-native-engineering" target="_blank" rel="noreferrer">
-      <div class="shot" data-shot><picture><source media="(max-width:767px)" srcset="assets/guide-mobile.webp" width="780" height="3000"><img src="assets/guide.webp" width="1400" height="3500" alt="AI-Native Engineers, the published guide, scrolling through its opening chapters" loading="lazy" decoding="async"></picture></div>
-      <div class="feature-cap">
-        <h3 class="axis">AI-Native Engineering</h3>
-        <p>A practical guide to coding with code agents.</p>
-        <span class="go">Open the guide <svg aria-hidden="true"><use href="#arrow"/></svg></span>
-      </div>
-    </a>
-    <div class="pair">
-      <a href="https://github.com/baltazarparra/crypto-transfer" target="_blank" rel="noreferrer">
-        <h3 class="axis">Crypto Transfer DApp</h3>
-        <p>A focused experiment for transferring cryptocurrency.</p>
-        <span class="go">View repository <svg aria-hidden="true"><use href="#arrow"/></svg></span>
-      </a>
-      <a href="https://github.com/baltazarparra/subtitle-scraping" target="_blank" rel="noreferrer">
-        <h3 class="axis">Subtitle Scraping</h3>
-        <p>A Puppeteer and Node.js utility for extracting subtitle data.</p>
-        <span class="go">View repository <svg aria-hidden="true"><use href="#arrow"/></svg></span>
-      </a>
-    </div>
-  </section>
-
   <section class="writing" id="writing" aria-labelledby="writing-title">
     <h2 id="writing-title" class="title" data-rise>Latest <span class="nb">notes<i class="dot" aria-hidden="true"></i></span></h2>
     <div class="notes">
@@ -99,20 +83,12 @@
     </div>
   </section>
 
-  <section class="forest" id="caipora" aria-labelledby="caipora-title" data-forest>
-    <div class="forest-stage">
+  <section class="caipora" id="caipora" aria-labelledby="caipora-title">
+    <div class="game" data-game>
       <canvas class="trees" data-trees aria-hidden="true"></canvas>
-      <h2 id="caipora-title">Caipora</h2>
-      <div class="walk" data-walk role="img" aria-label="Caipora, a pixel-art forest guardian, walking past Saci, Curupira, a Jesuit, Boitatá and the Headless Mule">
-        <div class="foe" style="--sw:67;--sh:80;--x:0.62;background-image:url(assets/saci.png)"><span>Saci</span></div>
-        <div class="foe" style="--sw:64;--sh:82;--x:1.02;background-image:url(assets/curupira.png)"><span>Curupira</span></div>
-        <div class="foe" style="--sw:94;--sh:117;--x:1.44;background-image:url(assets/jesuita.png)"><span>Jesuíta</span></div>
-        <div class="foe" style="--sw:138;--sh:110;--x:1.9;background-image:url(assets/boitata.png)"><span>Boitatá</span></div>
-        <div class="foe" style="--k:.78;--sw:169;--sh:186;--x:2.46;background-image:url(assets/mula.png)"><span>Mula sem cabeça</span></div>
-      </div>
-      <div class="hero-sprite" data-sprite aria-hidden="true"></div>
-      <div class="hud">
-        <p class="hud-lead">The guardian of the forest has awakened.</p>
+      <div class="sprite" data-sprite role="img" aria-label="Caipora, a pixel-art forest guardian"></div>
+      <div class="game-copy">
+        <h2 id="caipora-title">Caipora</h2>
         <p>A Brazilian folk-horror roguelike where precise timing, procedural runs and every hard-earned hit decide who survives the forest.</p>
         <a class="play" href="https://baltazarparra.github.io/caipora/" target="_blank" rel="noreferrer">Play Caipora <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
@@ -122,11 +98,9 @@
   <section class="clouds" id="clouds" aria-labelledby="clouds-title">
     <canvas data-clouds aria-hidden="true"></canvas>
     <div class="clouds-copy">
-      <h2 id="clouds-title" class="title" data-rise><span class="nb">Clouds<i class="dot" aria-hidden="true"></i></span></h2>
-      <div class="record">
-        <p>My lofi EP.</p>
-        <ol><li><span>Mist</span><span>1:24</span></li><li><span>Rain</span><span>1:22</span></li></ol>
-        <a class="go" href="https://open.spotify.com/album/6BFeIsMZ4zcuGbs5cugxLM" target="_blank" rel="noreferrer">Listen on Spotify <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <h2 id="clouds-title" class="title" data-rise>My lofi <span class="nb">EP<i class="dot" aria-hidden="true"></i></span></h2>
+      <div class="player" data-player>
+        <iframe title="Clouds on Spotify" src="https://open.spotify.com/embed/album/6BFeIsMZ4zcuGbs5cugxLM?utm_source=generator&amp;theme=0" width="100%" height="352" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
       </div>
     </div>
   </section>
