@@ -80,6 +80,11 @@ export async function heatPortrait(figure) {
     for (let i = 1; i <= steps; i++) touch(last ? last.x + (x - last.x) * i / steps : x, last ? last.y + (y - last.y) * i / steps : y, 15, .3);
     last = { x, y };
   }, { passive: true });
+  figure.addEventListener("pointerdown", (e) => { // a fingertip leaves heat at once, before it moves
+    if (e.pointerType === "mouse") return;
+    const b = figure.getBoundingClientRect(); last = { x: (e.clientX - b.left) / b.width * N, y: (e.clientY - b.top) / b.height * N };
+    touch(last.x, last.y, 18, .6);
+  }, { passive: true });
   figure.addEventListener("pointerleave", () => { last = null; }, { passive: true });
   s.draw(); figure.classList.add("live");
   // scroll leaves a pass of heat too, so touch screens get the same surface
@@ -113,7 +118,7 @@ export function cloudscape(canvas) {
   const s = surface(canvas, CLOUD, ["t", "asp", "sc", "m"]); if (!s) return null;
   const { gl, u } = s; let visible = false, frame = 0, mx = 0, my = 0, tx = 0, ty = 0, scroll = 0, skip = false;
   const size = () => { // soft subject, so a small buffer is enough
-    canvas.width = Math.min(480, Math.round(canvas.offsetWidth / 3)); canvas.height = Math.round(canvas.width * canvas.offsetHeight / canvas.offsetWidth);
+    canvas.width = Math.min(480, Math.round(canvas.offsetWidth / (canvas.offsetWidth < 768 ? 1.6 : 3))); canvas.height = Math.round(canvas.width * canvas.offsetHeight / canvas.offsetWidth);
     gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform1f(u.asp, Math.max(1, canvas.offsetWidth / canvas.offsetHeight * 1.35));
   };
   const tick = (now) => {

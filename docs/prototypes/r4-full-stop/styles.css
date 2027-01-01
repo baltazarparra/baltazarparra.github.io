@@ -30,7 +30,7 @@ svg{width:1em;height:1em;fill:currentColor;flex:none}
 
 /* wayfinding: absent on the opening, returns when you scroll back up */
 .bar{position:fixed;z-index:40;inset:0 0 auto;height:4rem;padding-inline:var(--g);display:flex;align-items:center;justify-content:space-between;background:var(--canvas);transform:translateY(-101%);visibility:hidden;transition:transform .5s var(--out),visibility 0s .5s}
-.bar.on,.bar:focus-within{transform:none;visibility:visible;transition-delay:0s}
+.bar.on,.bar:has(:focus-visible){transform:none;visibility:visible;transition-delay:0s}
 .bar-mark{font-size:1.5rem;font-variation-settings:"wght" 800,"wdth" 125;letter-spacing:-.045em}
 .bar nav{display:flex;gap:clamp(.9rem,2.4vw,2.25rem);font-size:.9375rem;color:var(--soft)}
 .bar a{min-height:2.75rem;display:inline-flex;align-items:center}
@@ -133,7 +133,7 @@ html:not(.js) .finale h2{margin-left:var(--g)}
 .foot-line{display:flex;justify-content:space-between;gap:1.5rem;font-weight:560;padding-bottom:clamp(6rem,16vw,15rem)}
 .foot-line a{white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
 
-@media(max-width:767px),(max-aspect-ratio:1/1){
+@media(max-width:767px) and (min-height:501px),(max-aspect-ratio:1/1){
   .mark{--ball:min(62vw,40svh);--fs:calc(var(--w)/2.82);padding-top:calc(var(--ball) - 2vw)}
   .ball{bottom:calc(var(--fs)*.735)}
   .role{display:block}
@@ -143,6 +143,7 @@ html:not(.js) .finale h2{margin-left:var(--g)}
   .about-row{display:flex;flex-direction:column;align-items:stretch;gap:3.5rem}
   .about-row{margin-top:3.5rem}
   .portrait{width:auto;max-width:none;margin-inline:calc(-1*var(--g))}
+  .statement{font-size:max(2.9rem,13vw)}
   .credits ul{font-size:7.6vw}
   .title{font-size:13.5vw}
   .notes h3{font-size:8vw;line-height:1.04}
@@ -154,7 +155,7 @@ html:not(.js) .finale h2{margin-left:var(--g)}
   .play{width:100%;justify-content:space-between}
   .clouds{min-height:100svh}
   .clouds-copy{display:block;padding-bottom:7rem}
-  .clouds h2{margin-bottom:1.75rem;font-size:21vw}
+  .clouds h2{margin-bottom:1.75rem;font-size:23vw}
   .finale h2{font-size:31vw;white-space:normal}
   .finale h2>span{display:block}
   .links{flex-direction:column;font-size:min(19vw,15svh)}
@@ -165,14 +166,33 @@ html:not(.js) .finale h2{margin-left:var(--g)}
   .bar{inset:auto 0 0;height:calc(3.5rem + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);border-top:1px solid var(--line);transform:translateY(101%)}
   .bar-mark{font-size:0;width:2.75rem;flex:none;align-items:center!important}
   .bar-mark .dot{width:1.1rem;height:1.1rem;margin:0}
-  .bar nav{flex:1;justify-content:space-between;gap:.25rem;font-size:clamp(.8125rem,3.7vw,1rem)}
-  .bar nav a{min-height:3.5rem}
+  .bar nav{flex:1;gap:0;font-size:clamp(.8125rem,3.7vw,1rem)}
+  .bar nav a{position:relative;flex:1 1 auto;justify-content:center;min-height:3.5rem}
+  .bar nav a::after{content:"";position:absolute;left:50%;bottom:.55rem;width:.375rem;height:.375rem;margin-left:-.1875rem;border-radius:50%;background:var(--heat);transform:scale(0);transition:transform .4s var(--out)}
+  .bar nav a[aria-current]::after{transform:none}
   .bar nav a[aria-current]{color:var(--ink)}
 }
 
+/* a phone on its side: the desktop composition, fitted to a very short screen */
+@media(max-height:500px) and (min-aspect-ratio:1/1){
+  .bar{height:3.25rem}
+  .hero{padding-block:1rem;gap:1rem}
+  .hero .mark{--ball:min(31vw,56svh)}
+  .role-title{font-size:clamp(1.8rem,4.6vw,2.75rem)}
+  .role-facts{font-size:.9375rem;gap:.4rem;padding-top:.2rem}
+  .game{min-height:19rem;--px:2.5px;padding:1.5rem}
+  .game-copy{gap:1rem}
+  .play{min-height:3rem;font-size:1rem}
+  .clouds{min-height:100lvh}
+}
+
+/* sideways drags belong to the Smile and the portrait, vertical ones to the page */
+.ball,.portrait{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
 /* touch: the scroll position does what the cursor does on desktop */
 @media(hover:none){
-  a{-webkit-tap-highlight-color:transparent}
+  a,.ball{-webkit-tap-highlight-color:transparent}
+  .finale-stage{height:100lvh} /* orange reaches the edge once the browser's toolbar folds away */
   .notes a:active h3,.player .go:active,.bar nav a:active{color:var(--heat-hi)}
   .play:active{background:var(--heat-hi)}
   .links a:active{font-variation-settings:"wght" 860,"wdth" 100}

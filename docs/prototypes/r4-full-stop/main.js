@@ -5,14 +5,15 @@ const { gsap, ScrollTrigger } = window;
 gsap.registerPlugin(ScrollTrigger);
 const $ = (q, el = document) => el.querySelector(q);
 const $$ = (q, el = document) => [...el.querySelectorAll(q)];
-const upright = matchMedia("(max-width:767px),(max-aspect-ratio:1/1)");
+const upright = matchMedia("(max-width:767px) and (min-height:501px),(max-aspect-ratio:1/1)"); // same query as the stacked layout in styles.css
 const fine = matchMedia("(hover:hover) and (pointer:fine)");
 const clamp = gsap.utils.clamp(0, 1);
 const pointer = { x: 0, y: 0, cx: -1, cy: -1, inHero: false };
 
 /* ---------- wordmark: wide letters push the full stop, the full stop rolls ---------- */
 const HEAT = [1.0, .135, .036], INK = [.022, .024, .03];
-const view = { pitch: 0, yaw: 0, keyX: 0, keyY: 0, spin: 0 };
+const view = { pitch: 0, yaw: 0, keyX: 0, keyY: 0, spin: 0 }, TURN = Math.PI * 2;
+const settle = (from, to) => gsap.fromTo(view, { spin: from }, { spin: to, duration: 1.5, ease: "elastic.out(1,.6)", onUpdate: wake });
 let smile = null;
 
 class Mark {
@@ -20,7 +21,24 @@ class Mark {
     this.el = el; this.word = $(".word", el); this.ball = $("[data-ball]", el); this.letters = $$("span", this.word);
     this.tint = tint; this.cool = cool; this.visible = false;
     this.open = this.letters.map(() => 0); this.near = this.letters.map(() => 0); this.shut = this.letters.map(() => 0);
-    this.ball.addEventListener("pointerdown", () => { gsap.fromTo(view, { spin: 0 }, { spin: Math.PI * 2, duration: 1.5, ease: "elastic.out(1,.6)", onUpdate: wake }); });
+    // a click or tap spins the Smile; a finger dragged sideways turns it by hand, and vertical drags still scroll
+    let hold = null;
+    this.ball.addEventListener("pointerdown", (e) => {
+      gsap.killTweensOf(view);
+      if (e.pointerType === "mouse") { settle(0, TURN); return; }
+      hold = { x: e.clientX, spin: view.spin % TURN, far: 0 };
+    });
+    this.ball.addEventListener("pointermove", (e) => {
+      if (!hold) return;
+      const dx = e.clientX - hold.x; hold.far = Math.max(hold.far, Math.abs(dx));
+      view.spin = hold.spin + dx / this.size * TURN * .75; wake();
+    });
+    const release = (e) => {
+      if (!hold) return;
+      const tap = e.type === "pointerup" && hold.far < 8; hold = null;
+      settle(view.spin, (Math.round(view.spin / TURN) + (tap ? 1 : 0)) * TURN);
+    };
+    this.ball.addEventListener("pointerup", release); this.ball.addEventListener("pointercancel", release);
     new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; if (this.visible) { smile?.mount(this.ball); wake(); } }).observe(el);
   }
   measure() {
