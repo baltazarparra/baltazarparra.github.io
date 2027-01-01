@@ -47,7 +47,7 @@ Notas são julgamento interno de direção de arte, não pontuação do Awwwards
 ## Pendências de conteúdo
 
 - O guia AI-Native Engineering ficou sem link na página. Decidir se volta em outro lugar.
-- Retrato original com pelo menos 1600 px de lado.
+- Retrato novo em uso, com 640 px. Falta o arquivo original, com pelo menos 1600 px de lado.
 - O Smile lembra o smiley do Nirvana: risco de marca em aberto.
 - `prefers-reduced-motion` não tem ramo próprio, conforme `AGENTS.md`. Vale rever antes de submeter.
 
